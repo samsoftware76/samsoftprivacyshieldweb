@@ -1,0 +1,53 @@
+# Sam Soft Privacy Shield
+
+> The only Chrome extension that locks your browser with a password like your phone — combined with tracker blocking, fingerprint protection, an encrypted password vault, and WebRTC leak prevention in a single install. Free core, $10 one-time lifetime Pro.
+
+Site: https://samsoftprivacyshield.online/
+Install (Chrome Web Store): https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj
+Developer: Sam Soft (solo developer) — samsoftware75@gmail.com
+
+## What it is
+Sam Soft Privacy Shield is a privacy suite for Chromium browsers (Chrome, Edge, Brave). Its defining, unique feature is a password-protected **browser lock** — you lock the entire browser like you lock your phone, and every tab goes to a lock screen until you authenticate. No other mainstream privacy extension offers this.
+
+## Core features (free, forever)
+- **Browser Lock:** master-password lock for the whole browser, auto-lock timer (5 minutes to 5 hours), and a panic-lock keyboard shortcut (Ctrl+Shift+L). Unlocking restores your original tabs exactly as they were.
+- **Tracker Blocking:** blocks 200+ tracker domains (Google Analytics, Facebook Pixel, DoubleClick, TikTok, LinkedIn, Criteo, Taboola and more) via Chrome's declarativeNetRequest API, with real-time logs you can filter by domain, type, and page, and export as JSON.
+- **Fingerprint Protection:** randomises canvas, WebGL, audio context, screen resolution, and font enumeration so sites cannot build a stable device fingerprint.
+- **Encrypted Password Vault:** local AES-256-GCM encryption with PBKDF2 key derivation (600,000 iterations, random salt per vault). Decrypted only by your master password; nothing syncs to a cloud.
+- **WebRTC Leak Prevention:** stops your real IP leaking through WebRTC (a common VPN gap) and blocks third-party tracking cookies.
+- **Activity logs + export:** evidence of every block, not just a counter.
+
+## Pro Shield ($10, one-time, no subscription)
+- Email breach monitor (HaveIBeenPwned, 12 billion+ leaked records)
+- Password breach check using k-anonymity (passwords never leave the device)
+- Password health analysis (weak, reused, old passwords)
+- Privacy score (A–F) with step-by-step fixes
+- AI PC scanner powered by Google Gemini
+- Data-broker opt-out guide for 30+ brokers
+- Cookie cleaner by time range
+
+## Pricing
+- Free: all core features, forever.
+- Pro Shield: $10 one-time payment (lifetime), activated with a license key inside the extension. No subscription, no renewal.
+
+## How it compares
+- vs **uBlock Origin:** uBlock is excellent at tracker/ad blocking but has no browser lock, no password vault, and no fingerprint protection.
+- vs **Bitwarden:** Bitwarden is an excellent password vault but has no tracker blocking and no browser lock.
+- vs **DuckDuckGo Privacy Essentials:** good basics, but no password vault, no browser lock, and no breach monitoring.
+- Sam Soft Privacy Shield is the only one of these that combines browser locking, tracker blocking, fingerprint protection, a password vault, and WebRTC leak prevention in one install.
+
+## Privacy
+Vault, settings, and logs stay on the device. Email breach checks send the email to HaveIBeenPwned; password checks use k-anonymity. Payment/license activation uses an anonymous session ID through Karl POS. No analytics, no browsing history, no phoning home.
+
+## FAQ
+Q: What makes it different from uBlock Origin or Bitwarden?
+A: It is the only Chrome extension that combines a password-protected browser lock, 200+ tracker blocking, fingerprint protection, an encrypted vault, and WebRTC leak prevention in one install.
+
+Q: How does the browser lock work?
+A: Set a master password; every tab goes to a lock screen until you authenticate. Auto-lock from 5 minutes to 5 hours, plus an instant panic lock. Unlocking restores your original tabs.
+
+Q: Is my data sent to a server?
+A: Vault, settings, and logs stay on your device. Only breach checks transmit data (email to HaveIBeenPwned; passwords use k-anonymity). No analytics or browsing history.
+
+Q: How much does it cost?
+A: Core features are free forever; Pro Shield is a one-time $10 payment with no subscription.

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Sam Soft Privacy Shield — Lock Your Browser Like Your Phone | Tracker Blocker + Password Vault</title>
+  <meta name="description" content="The only Chrome extension that locks your browser with a password like your phone — plus 200+ tracker blocking, fingerprint protection, an encrypted password vault and WebRTC leak prevention. Free core, $10 lifetime Pro.">
+  <link rel="canonical" href="https://samsoftprivacyshield.online/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Sam Soft">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sam Soft Privacy Shield">
+  <meta property="og:title" content="Sam Soft Privacy Shield — Lock Your Browser Like Your Phone">
+  <meta property="og:description" content="Lock your browser with a password, block 200+ trackers, stop fingerprinting, and store passwords in an encrypted vault — all in one Chrome extension. Free core, $10 lifetime Pro.">
+  <meta property="og:url" content="https://samsoftprivacyshield.online/">
+  <meta property="og:image" content="https://samsoftprivacyshield.online/assets/og-image.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sam Soft Privacy Shield — Lock Your Browser Like Your Phone">
+  <meta name="twitter:description" content="Browser lock + 200+ tracker blocking + fingerprint protection + encrypted password vault + WebRTC leak prevention. One Chrome extension. Free core, $10 lifetime Pro.">
+  <meta name="twitter:image" content="https://samsoftprivacyshield.online/assets/og-image.png">
+
+  <!-- Structured data: Organization + WebSite -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://samsoftprivacyshield.online/#org",
+        "name": "Sam Soft",
+        "url": "https://samsoftprivacyshield.online/",
+        "logo": "https://samsoftprivacyshield.online/assets/logo.png",
+        "email": "samsoftware75@gmail.com"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://samsoftprivacyshield.online/#website",
+        "url": "https://samsoftprivacyshield.online/",
+        "name": "Sam Soft Privacy Shield",
+        "publisher": { "@id": "https://samsoftprivacyshield.online/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://samsoftprivacyshield.online/#app",
+        "name": "Sam Soft Privacy Shield",
+        "operatingSystem": "Chrome, Microsoft Edge, Brave (Chromium)",
+        "applicationCategory": "SecurityApplication",
+        "browserRequirements": "Requires a Chromium browser (Chrome 110+)",
+        "url": "https://samsoftprivacyshield.online/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj",
+        "description": "A complete privacy suite for Chrome: lock your browser with a password, block 200+ trackers, prevent fingerprinting, store passwords in an AES-256-GCM encrypted vault, and stop WebRTC IP leaks.",
+        "featureList": [
+          "Browser lock with master password and auto-lock timer",
+          "Tracker blocking across 200+ domains with real-time logs",
+          "Fingerprint protection (canvas, WebGL, audio, screen, fonts)",
+          "Encrypted password vault (AES-256-GCM, PBKDF2 600,000 iterations)",
+          "WebRTC leak prevention and third-party cookie blocking",
+          "Email and password breach monitoring (HaveIBeenPwned)"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Browser lock, tracker blocking, fingerprint protection, password vault, WebRTC leak prevention, activity logs."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Shield (lifetime)",
+            "price": "10",
+            "priceCurrency": "USD",
+            "description": "One-time payment. Email breach monitor, password health, privacy score, AI PC scanner, data-broker opt-out guide, cookie cleaner."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://samsoftprivacyshield.online/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes Sam Soft Privacy Shield different from uBlock Origin or Bitwarden?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is the only Chrome extension that combines a password-protected browser lock, tracker blocking across 200+ domains, fingerprint protection, an encrypted password vault and WebRTC leak prevention in a single install. uBlock Origin blocks trackers but has no vault or browser lock; Bitwarden is a vault with no tracker blocking or browser lock." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the browser lock work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Set a master password and every tab is sent to a lock screen until you authenticate. You can set an auto-lock timer from 5 minutes to 5 hours so it locks automatically when you step away, and a panic shortcut (Ctrl+Shift+L) locks instantly. When you unlock, your original tabs are restored exactly as you left them." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my data sent to any server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Your vault, settings and activity logs stay on your device. Email breach checks send your email to HaveIBeenPwned; password breach checks use k-anonymity so your passwords never leave your device. The extension does not collect analytics or browsing history." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does it cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The core — browser lock, tracker blocking, fingerprint protection, password vault, WebRTC leak prevention and activity logs — is free forever. Pro Shield is a one-time $10 payment (no subscription) that adds breach monitoring, password health, a privacy score, an AI PC scanner, a data-broker opt-out guide and a cookie cleaner." }
+          },
+          {
+            "@type": "Question",
+            "name": "How are passwords encrypted in the vault?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Passwords are encrypted locally with AES-256-GCM and a key derived using PBKDF2 with 600,000 iterations and a random salt per vault. The vault is decrypted only with your master password and nothing syncs to a cloud." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#0f172a; --bg2:#111c33; --card:#1e293b; --line:rgba(255,255,255,.08);
+      --txt:#e5e7eb; --mut:#9ca3af; --indigo:#6366f1; --violet:#a855f7; --emerald:#10b981;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,opacity .15s}
+    .btn:active{transform:scale(.97)}
+    .btn-primary{background:linear-gradient(90deg,var(--indigo),var(--violet));color:#fff}
+    .btn-ghost{background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line)}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.3);color:#c7d2fe;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+    header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(15,23,42,.8);border-bottom:1px solid var(--line)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1080px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+    .brand img{width:28px;height:28px;border-radius:7px}
+    .hero{text-align:center;padding:64px 0 48px;background:radial-gradient(900px 380px at 50% -60px,rgba(99,102,241,.18),transparent)}
+    .hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.1;font-weight:800;letter-spacing:-.5px;margin:18px auto 14px;max-width:880px}
+    .hero h1 .grad{background:linear-gradient(90deg,#818cf8,#c084fc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .hero p.lead{font-size:clamp(16px,2.4vw,20px);color:var(--mut);max-width:680px;margin:0 auto 28px}
+    .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .subnote{margin-top:14px;color:#6b7280;font-size:13px}
+    .trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+    .trust span{font-size:13px;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:7px 13px;border-radius:999px}
+    section{padding:54px 0;border-top:1px solid var(--line)}
+    h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;letter-spacing:-.3px;text-align:center;margin-bottom:10px}
+    .sub{color:var(--mut);text-align:center;max-width:640px;margin:0 auto 36px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+    .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+    .feat .ico{font-size:26px;margin-bottom:10px}
+    .feat h3{font-size:18px;margin-bottom:6px}
+    .feat p{color:var(--mut);font-size:14.5px}
+    .feat.lead-card{border-color:rgba(99,102,241,.45);box-shadow:0 0 0 1px rgba(99,102,241,.15)}
+    .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:760px;margin:0 auto}
+    .price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px}
+    .price.pro{border-color:rgba(168,85,247,.5);position:relative}
+    .price .amt{font-size:40px;font-weight:800;margin:6px 0}
+    .price .amt small{font-size:15px;color:var(--mut);font-weight:600}
+    .price ul{list-style:none;margin:18px 0 22px}
+    .price li{padding:7px 0;color:var(--txt);font-size:14.5px;display:flex;gap:9px}
+    .price li::before{content:"✔";color:var(--emerald);font-weight:700}
+    table.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+    table.cmp th,table.cmp td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line)}
+    table.cmp th{background:rgba(255,255,255,.04);font-weight:700}
+    table.cmp td:first-child,table.cmp th:first-child{text-align:left}
+    table.cmp .us{color:#c7d2fe;font-weight:700}
+    .yes{color:var(--emerald);font-weight:700}.no{color:#64748b}
+    .faq{max-width:780px;margin:0 auto}
+    details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+    details summary{font-weight:700;cursor:pointer;font-size:16px;list-style:none}
+    details summary::-webkit-details-marker{display:none}
+    details summary::after{content:"+";float:right;color:var(--indigo);font-size:20px}
+    details[open] summary::after{content:"−"}
+    details p{color:var(--mut);margin-top:10px;font-size:14.5px}
+    footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:14px}
+    .foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+    .foot-links a{color:var(--mut);text-decoration:none;margin-left:18px}
+    .foot-links a:hover{color:var(--txt)}
+    .center{text-align:center;margin-top:30px}
+    @media(max-width:560px){.foot-in{flex-direction:column;text-align:center}.foot-links a{margin:0 9px}}
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="Sam Soft Privacy Shield logo"> Sam Soft Privacy Shield</a>
+    <a class="btn btn-primary" style="padding:9px 18px;font-size:14px" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Add to Chrome — Free</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top:none">
+    <div class="wrap">
+      <span class="pill">🔒 The only extension that locks your browser like your phone</span>
+      <h1>Lock your browser like your phone — and <span class="grad">see every tracker you stop</span></h1>
+      <p class="lead">Sam Soft Privacy Shield is a complete privacy suite for Chrome: a password-protected browser lock, 200+ tracker blocking with real-time proof, fingerprint protection, an encrypted password vault, and WebRTC leak prevention — in one install.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Add to Chrome — Free</a>
+        <a class="btn btn-ghost" href="#pricing">See Pro — $10 lifetime</a>
+      </div>
+      <p class="subnote">Free core, forever • $10 one-time Pro • No subscription • Your data stays on your device</p>
+      <div class="trust">
+        <span>🔐 AES-256-GCM vault</span>
+        <span>🧬 Fingerprint protection</span>
+        <span>🚫 200+ trackers blocked</span>
+        <span>🛡️ WebRTC leak prevention</span>
+        <span>📋 Real-time block logs</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>One install. Five layers of privacy.</h2>
+      <p class="sub">Most tools do one thing. Sam Soft Privacy Shield brings browser locking, tracker blocking, fingerprint protection, a vault, and leak prevention together — and shows you the proof.</p>
+      <div class="grid">
+        <div class="feat lead-card">
+          <div class="ico">🔒</div>
+          <h3>Browser Lock — unique to us</h3>
+          <p>Lock your entire browser with a master password, just like your phone. Auto-lock from 5 minutes to 5 hours, plus a one-press panic lock (Ctrl+Shift+L). Unlock and your tabs come back exactly as you left them.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">🚫</div>
+          <h3>Tracker Blocking — with proof</h3>
+          <p>Blocks Google Analytics, Facebook Pixel, DoubleClick, TikTok, Criteo and 200+ networks via Chrome's declarativeNetRequest. Open the Logs tab to see every block by domain, type and page. Export as JSON.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">🧬</div>
+          <h3>Fingerprint Protection</h3>
+          <p>Randomises canvas, WebGL, audio context, screen resolution and font enumeration so sites can't build a unique profile of your device. Your browser looks different on every site.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">🔐</div>
+          <h3>Encrypted Password Vault</h3>
+          <p>Store passwords locally with AES-256-GCM encryption and PBKDF2 key derivation (600,000 iterations, random salt per vault). Decrypted only by your master password. Nothing syncs to a cloud.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">🛡️</div>
+          <h3>WebRTC Leak Prevention</h3>
+          <p>Stops your real IP address leaking through WebRTC — the gap that catches VPN users off guard — and blocks third-party tracking cookies automatically.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">📋</div>
+          <h3>Evidence, not just a counter</h3>
+          <p>Every fingerprinting attempt and tracker is logged with the time and the page it happened on. Filter, review and export. Proof you're protected — not just a number.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="sub">The protection that matters most is free, forever. Upgrade once for advanced monitoring — no subscription, ever.</p>
+      <div class="price-grid">
+        <div class="price">
+          <span class="pill">Free forever</span>
+          <div class="amt">$0</div>
+          <ul>
+            <li>Browser lock, auto-lock & panic mode</li>
+            <li>Tracker blocking (200+ domains)</li>
+            <li>Fingerprint protection</li>
+            <li>WebRTC leak prevention + cookie blocking</li>
+            <li>Encrypted password vault (AES-256-GCM)</li>
+            <li>Activity logs + JSON export</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Add to Chrome</a>
+        </div>
+        <div class="price pro">
+          <span class="pill">⚡ Pro Shield — one-time</span>
+          <div class="amt">$10 <small>/ lifetime</small></div>
+          <ul>
+            <li>Email breach monitor (HaveIBeenPwned, 12B+ records)</li>
+            <li>Password breach check (k-anonymity)</li>
+            <li>Password health analysis</li>
+            <li>Privacy score (A–F) with step-by-step fixes</li>
+            <li>AI PC scanner (Google Gemini)</li>
+            <li>Data-broker opt-out guide (30+ brokers)</li>
+            <li>Cookie cleaner by time range</li>
+          </ul>
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Get Pro inside the extension</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <h2>How it compares</h2>
+      <p class="sub">Other tools each solve one piece. Sam Soft Privacy Shield is the only one that does all of it in a single install.</p>
+      <div style="overflow-x:auto">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="us">Sam Soft Privacy Shield</th>
+              <th>uBlock Origin</th>
+              <th>Bitwarden</th>
+              <th>DuckDuckGo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Password-protected browser lock</td><td class="us">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+            <tr><td>Tracker blocking</td><td class="us">Yes · 200+</td><td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
+            <tr><td>Fingerprint protection</td><td class="us">Yes</td><td class="no">No</td><td class="no">Partial</td><td class="no">Partial</td></tr>
+            <tr><td>Encrypted password vault</td><td class="us">Yes</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
+            <tr><td>WebRTC leak prevention</td><td class="us">Yes</td><td class="yes">Yes</td><td class="no">No</td><td class="no">Partial</td></tr>
+            <tr><td>Breach monitoring</td><td class="us">Yes · Pro</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
+            <tr><td>Real-time block logs + export</td><td class="us">Yes</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+            <tr><td>Price</td><td class="us">Free / $10 lifetime</td><td>Free</td><td>Free / paid</td><td>Free</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="subnote" style="text-align:center">Comparison reflects core consumer offerings at the time of writing.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Privacy by architecture</h2>
+      <p class="sub">We can't sell what we never collect.</p>
+      <div class="grid">
+        <div class="feat"><h3>Stays on your device</h3><p>Vault entries, settings, activity logs and license status are stored locally in your browser.</p></div>
+        <div class="feat"><h3>Leaves only when you ask</h3><p>Email breach checks send your email to HaveIBeenPwned. Password checks use k-anonymity, so your passwords never leave your device. Payments are processed by Karl POS.</p></div>
+        <div class="feat"><h3>No phoning home</h3><p>We do not collect analytics, usage data or browsing history. License activation uses an anonymous session ID — no name, no email required.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details open><summary>What makes it different from uBlock Origin or Bitwarden?</summary><p>It's the only Chrome extension that combines a password-protected browser lock, tracker blocking across 200+ domains, fingerprint protection, an encrypted password vault and WebRTC leak prevention in one install. uBlock blocks trackers but has no vault or lock; Bitwarden is a vault with no tracker blocking or browser lock.</p></details>
+        <details><summary>How does the browser lock work?</summary><p>Set a master password and every tab goes to a lock screen until you authenticate. Set an auto-lock timer from 5 minutes to 5 hours, or hit Ctrl+Shift+L to lock instantly. When you unlock, your original tabs are restored exactly as you left them.</p></details>
+        <details><summary>Is my data sent to any server?</summary><p>Your vault, settings and logs stay on your device. Email breach checks send your email to HaveIBeenPwned; password checks use k-anonymity so passwords never leave your device. No analytics, no browsing history.</p></details>
+        <details><summary>How much does it cost?</summary><p>The core is free forever. Pro Shield is a one-time $10 payment — no subscription — adding breach monitoring, password health, a privacy score, an AI PC scanner, a data-broker opt-out guide and a cookie cleaner.</p></details>
+        <details><summary>How are vault passwords encrypted?</summary><p>Locally, with AES-256-GCM and a key derived via PBKDF2 (600,000 iterations, random salt per vault). The vault decrypts only with your master password and nothing syncs to a cloud.</p></details>
+      </div>
+      <div class="center">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Add to Chrome — Free</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© <span id="yr">2026</span> Sam Soft · Built by a solo developer · <a href="mailto:samsoftware75@gmail.com" style="color:var(--mut)">samsoftware75@gmail.com</a></div>
+    <div class="foot-links">
+      <a href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Chrome Web Store</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

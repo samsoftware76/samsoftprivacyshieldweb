@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Before you go — Sam Soft Privacy Shield</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e5e7eb;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:40px 20px}
+    .card{background:#1e293b;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:40px;max-width:520px;width:100%}
+    .logo{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-weight:800}
+    .logo img{width:30px;height:30px;border-radius:8px}
+    h1{font-size:25px;font-weight:700;margin-bottom:8px}
+    .sub{color:#9ca3af;font-size:15px;line-height:1.6;margin-bottom:26px}
+    label.section{display:block;font-size:13px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+    .opt{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;cursor:pointer;font-size:14px;margin-bottom:8px}
+    .opt input{width:16px;height:16px;accent-color:#6366f1;cursor:pointer}
+    textarea,input[type=email]{width:100%;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#e5e7eb;font-size:14px;outline:none;font-family:inherit}
+    textarea{resize:vertical;min-height:80px;margin:12px 0 20px}
+    input[type=email]{margin:12px 0 24px}
+    textarea:focus,input:focus{border-color:#6366f1}
+    ::placeholder{color:#4b5563}
+    button{width:100%;padding:14px;background:linear-gradient(90deg,#6366f1,#a855f7);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.6;cursor:default}
+    .note{font-size:12px;color:#4b5563;text-align:center;margin-top:16px}
+    .thanks{text-align:center;padding:20px 0}
+    .thanks .big{font-size:52px;margin-bottom:14px}
+    .thanks h1{color:#10b981}
+    .reinstall{display:inline-block;margin-top:18px;color:#c7d2fe;text-decoration:none;font-weight:600;border:1px solid rgba(99,102,241,.4);padding:10px 18px;border-radius:10px}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div id="formView">
+    <div class="logo"><img src="/assets/logo.png" alt="Sam Soft Privacy Shield"> Sam Soft Privacy Shield</div>
+    <h1>Sorry to see you go</h1>
+    <p class="sub">Your feedback takes 30 seconds and directly shapes the next version. What went wrong?</p>
+
+    <form id="fbForm">
+      <label class="section">Reason for uninstalling</label>
+      <label class="opt"><input type="checkbox" name="reason" value="slow"> Slowing down my browser</label>
+      <label class="opt"><input type="checkbox" name="reason" value="notifications"> Too many notifications</label>
+      <label class="opt"><input type="checkbox" name="reason" value="broke_sites"> Breaking websites I use</label>
+      <label class="opt"><input type="checkbox" name="reason" value="didnt_work"> Didn't work as expected</label>
+      <label class="opt"><input type="checkbox" name="reason" value="competitor"> Found a better alternative</label>
+      <label class="opt"><input type="checkbox" name="reason" value="too_expensive"> Pro plan too expensive</label>
+      <label class="opt"><input type="checkbox" name="reason" value="testing"> Just testing — will reinstall</label>
+      <label class="opt"><input type="checkbox" name="reason" value="other"> Other</label>
+
+      <label class="section" style="margin-top:20px">Any other comments?</label>
+      <textarea name="comment" placeholder="Tell us what we could have done better…"></textarea>
+
+      <label class="section">Can we follow up with you?</label>
+      <input type="email" name="reply_email" placeholder="your@email.com (optional)">
+
+      <button type="submit" id="submitBtn">Send Feedback</button>
+    </form>
+    <p class="note">Your feedback goes directly to the developer. No marketing, no spam.</p>
+  </div>
+
+  <div id="thanksView" class="thanks hidden">
+    <div class="big">🙏</div>
+    <h1>Thank you for your feedback</h1>
+    <p class="sub">Your response helps build a better product. If you ever want to give it another try, it's free on the Chrome Web Store.</p>
+    <a class="reinstall" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Reinstall Privacy Shield</a>
+  </div>
+</div>
+
+<script>
+  const ENDPOINT = 'https://mjfxnqnxijacqrgbnsmi.supabase.co/functions/v1/privacy-shield-feedback';
+  const form = document.getElementById('fbForm');
+  const btn = document.getElementById('submitBtn');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true; btn.textContent = 'Sending…';
+    const reasons = [...form.querySelectorAll('input[name="reason"]:checked')].map(i => i.value);
+    const payload = {
+      reasons,
+      comment: form.comment.value.trim(),
+      reply_email: form.reply_email.value.trim(),
+      version: '1.3.2'
+    };
+    try {
+      await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (_) { /* show thanks regardless — feedback is best-effort */ }
+    document.getElementById('formView').classList.add('hidden');
+    document.getElementById('thanksView').classList.remove('hidden');
+  });
+</script>
+</body>
+</html>
