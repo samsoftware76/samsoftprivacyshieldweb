@@ -35,7 +35,8 @@
       {
         "@type": "Organization",
         "@id": "https://samsoftprivacyshield.online/#org",
-        "name": "Sam Soft",
+        "name": "Sam Software LLC",
+        "legalName": "Sam Software LLC",
         "url": "https://samsoftprivacyshield.online/",
         "logo": "https://samsoftprivacyshield.online/assets/logo.png",
         "email": "samsoftware75@gmail.com",
@@ -50,7 +51,6 @@
         },
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+26783647260",
           "email": "samsoftware75@gmail.com",
           "contactType": "customer support"
         }
@@ -222,6 +222,7 @@
         <span>🧬 Fingerprint protection</span>
         <span>🚫 200+ trackers blocked</span>
         <span>🛡️ WebRTC leak prevention</span>
+        <span>🛑 Phishing &amp; malware blocking</span>
         <span>📋 Real-time block logs</span>
       </div>
     </div>
@@ -229,8 +230,8 @@
 
   <section id="features">
     <div class="wrap">
-      <h2>One install. Five layers of privacy.</h2>
-      <p class="sub">Most tools do one thing. Sam Soft Privacy Shield brings browser locking, tracker blocking, fingerprint protection, a vault, and leak prevention together — and shows you the proof.</p>
+      <h2>One install. Six layers of privacy &amp; security.</h2>
+      <p class="sub">Most tools do one thing. Sam Soft Privacy Shield brings browser locking, tracker blocking, fingerprint protection, an encrypted vault, WebRTC leak prevention and real-time phishing &amp; malware blocking together — and shows you the proof for every one.</p>
       <div class="grid">
         <div class="feat lead-card">
           <div class="ico">🔒</div>
@@ -244,8 +245,13 @@
         </div>
         <div class="feat">
           <div class="ico">🧬</div>
-          <h3>Fingerprint Protection</h3>
-          <p>Randomises canvas, WebGL, audio context, screen resolution and font enumeration so sites can't build a unique profile of your device. Your browser looks different on every site.</p>
+          <h3>Fingerprint Protection — cloaked engine</h3>
+          <p>Randomises canvas, WebGL, audio-context, screen resolution and font enumeration with a per-domain seed, so you look like a consistent device on each site but a different one across sites. The protection itself is <strong>cloaked to read as native browser code</strong> — anti-bot and fingerprinting scripts can't even tell it's running, so they can't work around it. No self-inflicted signals, nothing broadcast to the page.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">🛑</div>
+          <h3>Real-time Phishing &amp; Malware Blocking</h3>
+          <p>Before a page finishes loading, Privacy Shield checks the destination against live threat intelligence — powered by <strong>VirusTotal's aggregation of 90+ security engines</strong> plus known-phishing feeds. Land on a flagged site and you get a full-page warning instead of the payload, with a clear "back to safety" (or proceed, if you're certain). Only the domain is checked — never the full URL or page content — results are cached, and the lookup fails open in ~2.5 seconds so safe browsing is never slowed. Threat lookups run on our own server, so <strong>no API keys or trackers ship inside the extension</strong>.</p>
         </div>
         <div class="feat">
           <div class="ico">🔐</div>
@@ -269,35 +275,108 @@
   <section id="pricing">
     <div class="wrap">
       <h2>Simple pricing</h2>
-      <p class="sub">The protection that matters most is free, forever. Add advanced monitoring with a one-time $10 lifetime — no subscription — or a low monthly plan if you prefer.</p>
-      <div class="price-grid">
+      <p class="sub">The protection that matters most is free, forever. Go Pro for breach monitoring and the full toolkit — <strong>from $3/mo, or $10 once for lifetime</strong>, plus team plans for up to 15 seats. These are the exact plans you'll see inside the extension.</p>
+      <div class="price-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;align-items:start">
         <div class="price">
-          <span class="pill">Free forever</span>
-          <div class="amt">$0</div>
+          <span class="pill">Basic — free forever</span>
+          <div class="amt">$0<small>/mo</small></div>
           <ul>
-            <li>Browser lock, auto-lock & panic mode</li>
+            <li>Browser lock, auto-lock &amp; panic mode</li>
             <li>Tracker blocking (200+ domains)</li>
-            <li>Fingerprint protection</li>
-            <li>WebRTC leak prevention + cookie blocking</li>
-            <li>Encrypted password vault (AES-256-GCM)</li>
+            <li>Fingerprint protection (cloaked engine)</li>
+            <li>WebRTC + cookie shield</li>
+            <li>Phishing &amp; malware blocking</li>
+            <li>Encrypted vault (AES-256-GCM) — up to 10 logins</li>
             <li>Activity logs + JSON export</li>
           </ul>
           <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Add to Chrome</a>
         </div>
-        <div class="price pro">
-          <span class="pill">⚡ Pro Shield</span>
-          <div class="amt">$10 <small>/ lifetime</small></div>
-          <div style="font-size:13px;color:#8b95a5;margin:-6px 0 10px;line-height:1.5;">One payment, no subscription. Also available: <strong>$3/mo</strong> single · <strong>$15/mo</strong> team (13 seats) · <strong>$40</strong> lifetime team (15 seats).</div>
+        <div class="price">
+          <span class="pill">Monthly</span>
+          <div class="amt">$3<small>/mo</small></div>
+          <p style="color:var(--mut);font-size:13px;margin:-4px 0 10px">1 user · billed monthly</p>
           <ul>
-            <li>Email breach monitor (HaveIBeenPwned, 12B+ records)</li>
-            <li>Password breach check (k-anonymity)</li>
-            <li>Password health analysis</li>
-            <li>Privacy score (A–F) with step-by-step fixes</li>
-            <li>AI PC scanner (Google Gemini)</li>
-            <li>Data-broker opt-out guide (30+ brokers)</li>
-            <li>Cookie cleaner by time range</li>
+            <li>Everything in Basic</li>
+            <li>Unlimited password vault</li>
+            <li>Email &amp; password breach monitor</li>
+            <li>All Pro features (below)</li>
           </ul>
-          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Get Pro inside the extension</a>
+          <a class="btn btn-primary" href="https://karlpos.com/pay/rm2u9jacxsadygnsqaasai" rel="noopener">Choose Monthly →</a>
+        </div>
+        <div class="price pro">
+          <span class="pill">⚡ Lifetime · best value</span>
+          <div class="amt">$10 <small>once</small></div>
+          <p style="color:#fbbf24;font-size:13px;margin:-4px 0 10px">Pay once — protected forever</p>
+          <ul>
+            <li>Everything in Monthly</li>
+            <li><strong>No subscription — one payment</strong></li>
+            <li>All future Pro features</li>
+            <li>Priority email support</li>
+          </ul>
+          <a class="btn btn-primary" href="https://karlpos.com/pay/2h0lrjvtaax0chddtcn85sa" rel="noopener">Get Lifetime — $10 →</a>
+        </div>
+        <div class="price">
+          <span class="pill">Team Monthly</span>
+          <div class="amt">$15<small>/mo</small></div>
+          <p style="color:var(--mut);font-size:13px;margin:-4px 0 10px">13 licenses · billed monthly</p>
+          <ul>
+            <li><strong>13 Pro licenses</strong></li>
+            <li>Everything in Pro</li>
+            <li>One key per team member</li>
+          </ul>
+          <a class="btn btn-primary" href="https://karlpos.com/pay/8jqcwfz6wisbhpo6ixvpx6" rel="noopener">Choose Team — $15/mo →</a>
+        </div>
+        <div class="price">
+          <span class="pill">Team Lifetime</span>
+          <div class="amt">$40 <small>once</small></div>
+          <p style="color:#fbbf24;font-size:13px;margin:-4px 0 10px">15 licenses · pay once</p>
+          <ul>
+            <li><strong>15 lifetime Pro licenses</strong></li>
+            <li>Everything in Pro, forever</li>
+            <li>One key per team member</li>
+          </ul>
+          <a class="btn btn-primary" href="https://www.karlpos.com/pay/2torq74s2zsbegwwkb54qs" rel="noopener">Get Team Lifetime — $40 →</a>
+        </div>
+      </div>
+      <p class="sub" style="text-align:center;margin-top:16px;font-size:13.5px">Buy any paid plan and you'll receive a license key to activate inside the extension — <strong>one key, one user</strong>, verified against our server so keys can't be shared or reused.</p>
+
+      <h2 style="margin-top:44px">Every Pro feature, explained</h2>
+      <p class="sub">No gate-keeping — here's exactly what Pro Shield adds, and how each piece works.</p>
+      <div class="grid">
+        <div class="feat">
+          <div class="ico">📧</div>
+          <h3>Email Breach Monitor</h3>
+          <p>Checks your email address against HaveIBeenPwned's index of <strong>12 billion+ leaked accounts</strong> and tells you which breaches exposed you — the site, the date, and what data leaked — so you know exactly which logins to change first.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">🔑</div>
+          <h3>Password Breach Check</h3>
+          <p>Tests every password in your vault against leaked-credential databases using <strong>k-anonymity</strong>: only a short, irreversible hash prefix ever leaves your device, so your real passwords are never transmitted. Flags any that have already appeared in a breach.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">❤️‍🩹</div>
+          <h3>Password Health</h3>
+          <p>Scans your vault for weak, reused, short or ageing passwords and ranks them by risk — so you fix the genuinely dangerous ones first instead of guessing where you're exposed.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">📊</div>
+          <h3>Privacy Score (A–F)</h3>
+          <p>Grades your overall protection posture and hands you a prioritized, step-by-step checklist to raise it — turning "am I actually safe?" into a clear number and a short to-do list.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">💻</div>
+          <h3>AI PC Scanner — Google Gemini</h3>
+          <p>Uses <strong>Google Gemini</strong> to interpret your exposure across 12B+ leaked credentials and explain, in plain language, what each risk means and what to do next. Expert-grade guidance without needing to be a security expert.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">🗑️</div>
+          <h3>Data-Broker Opt-Out</h3>
+          <p>Direct opt-out links and instructions for <strong>30+ data brokers</strong> that quietly sell your home address, phone number and profile — so you can actually get removed, not just read that you should.</p>
+        </div>
+        <div class="feat">
+          <div class="ico">🍪</div>
+          <h3>Cookie Cleaner</h3>
+          <p>Wipes tracking cookies planted by advertisers, with a choice of time range — last hour, day, week, or everything — so you can reset your trail whenever you want.</p>
         </div>
       </div>
     </div>
@@ -324,6 +403,7 @@
             <tr><td>Fingerprint protection</td><td class="us">Yes</td><td class="no">No</td><td class="no">Partial</td><td class="no">Partial</td></tr>
             <tr><td>Encrypted password vault</td><td class="us">Yes</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
             <tr><td>WebRTC leak prevention</td><td class="us">Yes</td><td class="yes">Yes</td><td class="no">No</td><td class="no">Partial</td></tr>
+            <tr><td>Phishing &amp; malware site blocking</td><td class="us">Yes · live threat intel</td><td class="no">Partial</td><td class="no">No</td><td class="no">No</td></tr>
             <tr><td>Breach monitoring</td><td class="us">Yes · Pro</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
             <tr><td>Real-time block logs + export</td><td class="us">Yes</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
             <tr><td>Price</td><td class="us">Free / $10 lifetime</td><td>Free</td><td>Free / paid</td><td>Free</td></tr>
@@ -366,9 +446,8 @@
 <footer>
   <div class="wrap foot-in">
     <div>
-      © <span id="yr">2026</span> Sam Soft · Built by a solo developer<br>
-      <a href="mailto:samsoftware75@gmail.com" style="color:var(--mut)">samsoftware75@gmail.com</a> ·
-      <a href="tel:+26783647260" style="color:var(--mut)">+267 8364 7260</a> (support)<br>
+      © <span id="yr">2026</span> Sam Software LLC (United States) · Sam Software Ltd (Uganda)<br>
+      <a href="mailto:samsoftware75@gmail.com" style="color:var(--mut)">samsoftware75@gmail.com</a> (support)<br>
       1942 Broadway, Ste 314C, Boulder, CO 80302, US
     </div>
     <div class="foot-links">
