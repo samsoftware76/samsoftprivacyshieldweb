@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Stop Browser Fingerprinting in Chrome</title>
+  <meta name="description" content="Websites fingerprint your device with canvas, WebGL and audio APIs to track you without cookies. Here's how to stop browser fingerprinting in Chrome with Sam Soft Privacy Shield.">
+  <link rel="canonical" href="https://samsoftprivacyshield.online/stop-browser-fingerprinting">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/pages.css">
+  <meta property="og:title" content="How to Stop Browser Fingerprinting in Chrome">
+  <meta property="og:description" content="Randomise canvas, WebGL and audio fingerprints so sites can't build a unique profile of your device.">
+  <meta property="og:image" content="https://samsoftprivacyshield.online/assets/og-image.png">
+  <meta property="og:url" content="https://samsoftprivacyshield.online/stop-browser-fingerprinting">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"HowTo","name":"How to stop browser fingerprinting in Chrome",
+   "step":[
+    {"@type":"HowToStep","name":"Install fingerprint protection","text":"Add Sam Soft Privacy Shield to Chrome (free)."},
+    {"@type":"HowToStep","name":"Keep Fingerprint Protection on","text":"It's on by default. It randomises canvas, WebGL, audio, screen and font readings so your device looks different on every site."},
+    {"@type":"HowToStep","name":"Verify it","text":"Visit browserleaks.com/canvas or coveryourtracks.eff.org and confirm your fingerprint is randomised."}
+   ]}
+  </script>
+</head>
+<body>
+<header class="nav"><div class="nav-in"><a class="brand" href="/"><img src="/assets/logo.png" alt="Sam Soft Privacy Shield logo"> Sam Soft Privacy Shield</a><a class="btn btn-primary" style="padding:8px 16px;font-size:14px" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Add to Chrome</a></div></header>
+<main class="wrap">
+  <h1>How to stop browser fingerprinting in Chrome</h1>
+  <p class="lead">Even with cookies blocked, sites can identify you by "fingerprinting" your device — quietly reading your canvas, WebGL, audio, screen and fonts to build a unique ID. Here's how to shut that down.</p>
+
+  <h2>What fingerprinting is</h2>
+  <p>Instead of storing a cookie, a tracker asks your browser to render an invisible image or process audio, then hashes the tiny hardware-specific result. That hash is stable enough to follow you across sites — no cookie needed, and clearing your history won't stop it.</p>
+
+  <h2>How to stop it</h2>
+  <ol class="steps">
+    <li><strong>Install fingerprint protection.</strong> Add <a href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Sam Soft Privacy Shield</a> (free).</li>
+    <li><strong>Leave Fingerprint Protection on.</strong> It's on by default — it adds imperceptible noise to canvas, WebGL and audio readings and normalises screen/fonts, so your device looks different on every site while pages still work.</li>
+    <li><strong>Verify it.</strong> Check <strong>browserleaks.com/canvas</strong> or <strong>coveryourtracks.eff.org</strong> — your fingerprint should read as randomised/protected.</li>
+  </ol>
+
+  <p>The engine is built to be undetectable: patched APIs report as native code, so anti-fingerprinting-detection scripts can't tell it's active.</p>
+
+  <div class="cta">
+    <h2>Look different on every site</h2>
+    <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Add to Chrome — Free</a>
+  </div>
+
+  <h2>FAQ</h2>
+  <details open><summary>Will this break websites?</summary><p>The noise is below human perception and pages render normally. If a site ever misbehaves, you can Pause protection on that site with one click.</p></details>
+  <details><summary>Is randomising better than blocking?</summary><p>For fingerprinting, yes — you can't "block" a canvas read the way you block a request, so the fix is to make each read slightly different so the hash never matches.</p></details>
+</main>
+<footer><div class="wrap">© Sam Soft · <a href="/">Home</a> · <a href="/vs-ublock-origin">vs uBlock</a> · <a href="/privacy.html">Privacy</a></div></footer>
+</body>
+</html>

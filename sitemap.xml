@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://samsoftprivacyshield.online/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://samsoftprivacyshield.online/privacy.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  <url><loc>https://samsoftprivacyshield.online/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://samsoftprivacyshield.online/cloaked-alternative</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://samsoftprivacyshield.online/vs-bitwarden</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://samsoftprivacyshield.online/vs-ublock-origin</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://samsoftprivacyshield.online/vs-duckduckgo</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://samsoftprivacyshield.online/how-to-lock-your-browser</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samsoftprivacyshield.online/password-protect-chrome</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samsoftprivacyshield.online/stop-browser-fingerprinting</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samsoftprivacyshield.online/free-email-breach-check</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samsoftprivacyshield.online/privacy.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>
