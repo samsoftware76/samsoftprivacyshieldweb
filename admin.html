@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Shield — Admin</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--line:rgba(255,255,255,.08);--txt:#e5e7eb;--mut:#94a3b8;--emerald:#10b981;--indigo:#6366f1;--violet:#a855f7;--red:#ef4444;--amber:#f59e0b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px}
+  h1{font-size:20px;margin:0}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .brand .dot{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--emerald),var(--indigo))}
+  .mut{color:var(--mut);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  input,button,select{font:inherit}
+  input,select{background:#0b1220;border:1px solid #334155;color:#fff;border-radius:8px;padding:10px 12px}
+  button{cursor:pointer;border:none;border-radius:8px;padding:10px 16px;font-weight:600;color:#fff}
+  .btn-primary{background:linear-gradient(90deg,var(--indigo),var(--violet))}
+  .btn-ghost{background:transparent;border:1px solid #334155;color:var(--txt)}
+  .btn-danger{background:transparent;border:1px solid rgba(239,68,68,.4);color:#fca5a5;padding:5px 10px;font-size:12px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .n{font-size:26px;font-weight:800}
+  .stat .l{color:var(--mut);font-size:12px;margin-top:2px}
+  .tabs{display:flex;gap:8px;margin:18px 0 10px}
+  .tab{padding:8px 14px;border-radius:8px;background:transparent;border:1px solid #334155;color:var(--mut)}
+  .tab.active{background:rgba(99,102,241,.15);border-color:var(--indigo);color:#c7d2fe}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .pill{font-size:11px;padding:2px 8px;border-radius:20px}
+  .pill.ok{background:rgba(16,185,129,.15);color:#6ee7b7}
+  .pill.off{background:rgba(239,68,68,.15);color:#fca5a5}
+  .pill.exp{background:rgba(245,158,11,.15);color:#fcd34d}
+  #login{max-width:380px;margin:12vh auto}
+  .tblwrap{max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- LOGIN -->
+  <div id="login" class="card">
+    <div class="brand"><span class="dot"></span><h1>Privacy Shield — Admin</h1></div>
+    <p class="mut">Sign in to view and manage users.</p>
+    <input id="emailInput" type="email" placeholder="Email" style="width:100%;margin:10px 0 8px" autocomplete="username">
+    <input id="passInput" type="password" placeholder="Password" style="width:100%;margin-bottom:10px" autocomplete="current-password">
+    <button class="btn-primary" id="loginBtn" style="width:100%">Log in</button>
+    <p id="loginErr" class="mut" style="color:#fca5a5;margin-top:10px"></p>
+    <p class="mut" style="margin-top:12px">First time? <a href="#" id="showSetup" style="color:#a5b4fc">Set up your login</a></p>
+  </div>
+
+  <div id="setup" class="card hidden" style="max-width:380px;margin:12vh auto">
+    <div class="brand"><span class="dot"></span><h1>Set up admin login</h1></div>
+    <p class="mut">Create your email + password. Requires your one-time setup code.</p>
+    <input id="setupEmail" type="email" placeholder="Email" style="width:100%;margin:10px 0 8px">
+    <input id="setupPass" type="password" placeholder="New password (min 8 chars)" style="width:100%;margin-bottom:8px">
+    <input id="setupCode" type="password" placeholder="One-time setup code" style="width:100%;margin-bottom:10px" autocomplete="off">
+    <button class="btn-primary" id="setupBtn" style="width:100%">Create login</button>
+    <p id="setupErr" class="mut" style="color:#fca5a5;margin-top:10px"></p>
+    <p class="mut" style="margin-top:12px"><a href="#" id="showLogin" style="color:#a5b4fc">&larr; Back to log in</a></p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dash" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div class="brand"><span class="dot"></span><h1>Privacy Shield — Users</h1></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-ghost" id="renewBtn">Run renewal emails now</button>
+        <button class="btn-ghost" id="refreshBtn">Refresh</button>
+        <button class="btn-ghost" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="subscribers">📧 Email list</button>
+      <button class="tab" data-tab="activations">💳 Paid users</button>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <input id="searchInput" placeholder="Search email…" style="flex:1;min-width:180px">
+        <button class="btn-ghost" id="exportBtn">⬇ Export CSV</button>
+        <span class="mut" id="rowCount"></span>
+      </div>
+      <div class="tblwrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_URL = 'https://mjfxnqnxijacqrgbnsmi.supabase.co/functions/v1/privacy-shield-admin';
+let EMAIL = sessionStorage.getItem('ps_admin_email') || '';
+let PASS = sessionStorage.getItem('ps_admin_pass') || '';
+let tab = 'subscribers';
+let rows = [];
+
+async function api(action, extra = {}) {
+  const r = await fetch(ADMIN_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action, email: EMAIL, password: PASS, ...extra }),
+  });
+  if (r.status === 409) throw new Error('not_set_up');
+  if (r.status === 401) throw new Error('Unauthorized');
+  return r.json();
+}
+
+function show(view) {
+  document.getElementById('login').classList.toggle('hidden', view !== 'login');
+  document.getElementById('setup').classList.toggle('hidden', view !== 'setup');
+  document.getElementById('dash').classList.toggle('hidden', view !== 'dash');
+}
+
+async function doLogin(em, pw) {
+  EMAIL = em; PASS = pw;
+  const err = document.getElementById('loginErr'); err.textContent = '';
+  try {
+    await api('login');
+    sessionStorage.setItem('ps_admin_email', em);
+    sessionStorage.setItem('ps_admin_pass', pw);
+    show('dash');
+    await refresh();
+  } catch (e) {
+    if (e.message === 'not_set_up') err.textContent = 'No admin set up yet — click "Set up your login".';
+    else err.textContent = e.message === 'Unauthorized' ? 'Wrong email or password.' : ('Error: ' + e.message);
+  }
+}
+
+async function doSetup() {
+  const err = document.getElementById('setupErr'); err.textContent = '';
+  const em = document.getElementById('setupEmail').value.trim();
+  const pw = document.getElementById('setupPass').value;
+  const code = document.getElementById('setupCode').value.trim();
+  try {
+    const r = await api('set_credentials', { setup_code: code, email: em, password: pw });
+    if (r && r.error) { err.textContent = r.error; return; }
+    document.getElementById('emailInput').value = em;
+    document.getElementById('passInput').value = pw;
+    show('login');
+    doLogin(em, pw);
+  } catch (e) { err.textContent = 'Error: ' + e.message; }
+}
+
+async function refresh() {
+  const o = await api('overview');
+  document.getElementById('stats').innerHTML = [
+    ['Subscribers', o.subscribers_total], ['Active', o.subscribers_active],
+    ['Paid users', o.paid_activations], ['Monthly', o.monthly_activations],
+    ['Expiring ≤7d', o.expiring_within_7d],
+  ].map(([l, n]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  await load();
+}
+
+async function load() {
+  const search = document.getElementById('searchInput').value.trim();
+  const data = tab === 'subscribers' ? await api('subscribers', { search }) : await api('activations', {});
+  rows = data.rows || [];
+  render();
+}
+
+function render() {
+  const thead = document.querySelector('#tbl thead');
+  const tbody = document.querySelector('#tbl tbody');
+  document.getElementById('rowCount').textContent = rows.length + ' rows';
+  if (tab === 'subscribers') {
+    thead.innerHTML = '<tr><th>Email</th><th>Source</th><th>Status</th><th>Joined</th><th></th></tr>';
+    tbody.innerHTML = rows.map(r => `<tr>
+      <td>${esc(r.email)}</td><td class="mut">${esc(r.source_app || '')}</td>
+      <td>${r.is_active ? '<span class="pill ok">active</span>' : '<span class="pill off">unsub</span>'}</td>
+      <td class="mut">${fmt(r.subscribed_at)}</td>
+      <td>${r.is_active ? `<button class="btn-danger" data-unsub="${esc(r.email)}">Unsubscribe</button>` : ''}</td>
+    </tr>`).join('');
+    tbody.querySelectorAll('[data-unsub]').forEach(b => b.onclick = async () => {
+      if (!confirm('Unsubscribe ' + b.dataset.unsub + '?')) return;
+      await api('unsubscribe', { target_email: b.dataset.unsub }); await load();
+    });
+  } else {
+    thead.innerHTML = '<tr><th>Email</th><th>Plan</th><th>Activated</th><th>Expires</th><th>Last seen</th></tr>';
+    const now = Date.now();
+    tbody.innerHTML = rows.map(r => {
+      const exp = r.expires_at ? new Date(r.expires_at).getTime() : null;
+      const badge = exp && exp < now ? '<span class="pill off">expired</span>'
+        : exp && exp < now + 7 * 864e5 ? '<span class="pill exp">soon</span>' : '';
+      return `<tr><td>${esc(r.email || '—')}</td><td>${esc(r.plan)}</td>
+        <td class="mut">${fmt(r.activated_at)}</td><td>${r.expires_at ? fmt(r.expires_at) + ' ' + badge : '<span class="mut">lifetime</span>'}</td>
+        <td class="mut">${fmt(r.last_seen_at)}</td></tr>`;
+    }).join('');
+  }
+}
+
+function exportCsv() {
+  if (!rows.length) return;
+  const cols = Object.keys(rows[0]);
+  const csv = [cols.join(',')].concat(rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'privacy-shield-' + tab + '.csv'; a.click();
+}
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = d => d ? new Date(d).toLocaleDateString() : '—';
+
+document.getElementById('loginBtn').onclick = () => doLogin(document.getElementById('emailInput').value.trim(), document.getElementById('passInput').value);
+document.getElementById('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+document.getElementById('setupBtn').onclick = doSetup;
+document.getElementById('showSetup').onclick = (e) => { e.preventDefault(); show('setup'); };
+document.getElementById('showLogin').onclick = (e) => { e.preventDefault(); show('login'); };
+document.getElementById('refreshBtn').onclick = refresh;
+document.getElementById('exportBtn').onclick = exportCsv;
+document.getElementById('searchInput').addEventListener('input', () => { if (tab === 'subscribers') load(); });
+document.getElementById('logoutBtn').onclick = () => { sessionStorage.removeItem('ps_admin_email'); sessionStorage.removeItem('ps_admin_pass'); location.reload(); };
+document.getElementById('renewBtn').onclick = async () => {
+  const r = await api('run_renewal'); alert('Renewal run: ' + JSON.stringify(r.renewal || r));
+};
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active'); tab = t.dataset.tab;
+  document.getElementById('searchInput').classList.toggle('hidden', false); load();
+});
+
+if (EMAIL && PASS) doLogin(EMAIL, PASS); // auto-login if a session is active
+</script>
+</body>
+</html>
