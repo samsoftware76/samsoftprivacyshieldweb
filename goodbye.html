@@ -53,8 +53,9 @@
       <label class="section" style="margin-top:20px">Any other comments?</label>
       <textarea name="comment" placeholder="Tell us what we could have done better…"></textarea>
 
-      <label class="section">Can we follow up with you?</label>
-      <input type="email" name="reply_email" placeholder="your@email.com (optional)">
+      <label class="section">Your email (required — so we can reach you about fixes &amp; improvements)</label>
+      <input type="email" name="reply_email" id="replyEmail" placeholder="your@email.com" required>
+      <p id="emailErr" style="display:none;color:#f87171;font-size:13px;margin:-14px 0 16px">Please enter your email so we can follow up.</p>
 
       <button type="submit" id="submitBtn">Send Feedback</button>
     </form>
@@ -75,6 +76,15 @@
   const btn = document.getElementById('submitBtn');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    // Email is required so we can reach uninstallers about improvements.
+    const emailEl = document.getElementById('replyEmail');
+    const emailErr = document.getElementById('emailErr');
+    if (!emailEl.value.trim() || !emailEl.checkValidity()) {
+      emailErr.style.display = 'block';
+      emailEl.focus();
+      return;
+    }
+    emailErr.style.display = 'none';
     btn.disabled = true; btn.textContent = 'Sending…';
     const reasons = [...form.querySelectorAll('input[name="reason"]:checked')].map(i => i.value);
     const payload = {
