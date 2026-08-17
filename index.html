@@ -186,8 +186,8 @@
   .spec-v em{color:#34d399;font-style:normal}
   .specs-cap{color:#5d6c85;font-size:12px;padding:14px 22px 6px}
 
-  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media(max-width:860px){.price-grid{grid-template-columns:1fr}}
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));gap:14px;align-items:stretch}
+  @media(max-width:560px){.price-grid{grid-template-columns:1fr}}
   .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
   .plan.feature{border-color:color-mix(in srgb,var(--emerald) 55%,transparent);position:relative}
   .plan.feature::before{content:"Best value";position:absolute;top:-11px;left:24px;background:var(--emerald);color:#04140d;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.02em}
@@ -359,33 +359,55 @@
             <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Browser lock &amp; panic lock</li>
             <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> 245-domain tracker blocking</li>
             <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Phishing &amp; fingerprint protection</li>
-            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Encrypted vault (up to 10 logins)</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Encrypted vault (10 logins)</li>
           </ul>
           <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/sam-soft-privacy-shield/nhfcgjeakopinjdccphgbibikhkdelmj" rel="noopener">Add to Chrome</a>
         </div>
-        <div class="plan feature reveal">
-          <span class="pname">Pro Lifetime</span>
-          <div class="amt">$10 <small>once</small></div>
-          <div class="sub">Pay once — protected for good</div>
+        <div class="plan reveal">
+          <span class="pname">Monthly</span>
+          <div class="amt">$3 <small>/mo</small></div>
+          <div class="sub">1 user, billed monthly</div>
           <ul>
-            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Everything in Free, unlimited vault</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Everything in Free</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Unlimited password vault</li>
             <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Email breach monitor + action plan</li>
-            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Password health &amp; privacy score</li>
-            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Data-broker opt-out + cookie cleaner</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> All Pro features</li>
           </ul>
-          <a class="btn btn-primary" href="https://karlpos.com/pay/2h0lrjvtaax0chddtcn85sa" rel="noopener">Get Pro Lifetime — $10</a>
+          <a class="btn btn-ghost" href="https://karlpos.com/pay/rm2u9jacxsadygnsqaasai" rel="noopener">Choose Monthly</a>
+        </div>
+        <div class="plan feature reveal">
+          <span class="pname">Lifetime</span>
+          <div class="amt">$10 <small>once</small></div>
+          <div class="sub">Pay once, protected for good</div>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Everything in Monthly</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> No subscription — one payment</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> All future Pro features</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Priority email support</li>
+          </ul>
+          <a class="btn btn-primary" href="https://karlpos.com/pay/2h0lrjvtaax0chddtcn85sa" rel="noopener">Get Lifetime — $10</a>
         </div>
         <div class="plan reveal">
-          <span class="pname">Pro Monthly &amp; Team</span>
-          <div class="amt">$3 <small>/mo</small></div>
-          <div class="sub">Or team plans for up to 15 seats</div>
+          <span class="pname">Team Monthly</span>
+          <div class="amt">$15 <small>/mo</small></div>
+          <div class="sub">13 licenses, billed monthly</div>
           <ul>
-            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> All Pro features, billed monthly</li>
-            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Team Monthly — $15/mo, 13 seats</li>
-            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Team Lifetime — $40 once, 15 seats</li>
-            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> One key per member, verified</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> 13 Pro licenses</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Everything in Pro</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> One key per team member</li>
           </ul>
-          <a class="btn btn-ghost" href="https://karlpos.com/pay/rm2u9jacxsadygnsqaasai" rel="noopener">Choose Pro Monthly</a>
+          <a class="btn btn-ghost" href="https://karlpos.com/pay/8jqcwfz6wisbhpo6ixvpx6" rel="noopener">Choose Team</a>
+        </div>
+        <div class="plan reveal">
+          <span class="pname">Team Lifetime</span>
+          <div class="amt">$40 <small>once</small></div>
+          <div class="sub">15 licenses, pay once</div>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> 15 lifetime Pro licenses</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> Everything in Pro, forever</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4"/></svg> One key per team member</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://www.karlpos.com/pay/2torq74s2zsbegwwkb54qs" rel="noopener">Get Team Lifetime</a>
         </div>
       </div>
       <p class="price-note mono">One key, one user — verified against our servers so licenses can't be shared or reused.</p>
